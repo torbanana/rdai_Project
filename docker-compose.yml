@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: ./Qwenchatbot
+      dockerfile: Dockerfile
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./Qwenchatbot:/app
+    networks:
+      - Qwenchatbot-net
+
+  ollama:
+    build:
+      context: ./ollama
+      dockerfile: Dockerfile
+    ports:
+      - "11434:11434"
+    volumes:
+      - Qwenchatbot-vol:/ollama
+    networks:
+      - Qwenchatbot-net
+    entrypoint: ["/usr/bin/bash", "pull-Qwen.sh"]
+
+networks:
+  Qwenchatbot-net:
+    driver: bridge
+
+volumes:
+  Qwenchatbot-vol:
+    driver: local
